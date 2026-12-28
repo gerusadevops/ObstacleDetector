@@ -1,0 +1,10 @@
+These images are from the COCO 2017 validation split and are used only as
+illustrative examples for the minimum viable prototype.
+
+cats_couch_000000039769.jpg
+https://images.cocodataset.org/val2017/000000039769.jpg
+
+living_room_000000000139.jpg
+https://images.cocodataset.org/val2017/000000000139.jpg
+
+COCO dataset: https://cocodataset.org/

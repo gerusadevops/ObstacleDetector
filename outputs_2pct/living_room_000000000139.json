@@ -1,0 +1,100 @@
+{
+  "image": "living_room_000000000139.jpg",
+  "model": "yolo11n.pt",
+  "confidence_threshold": 0.35,
+  "image_size": {
+    "width": 640,
+    "height": 426
+  },
+  "inference_time_s": 0.333,
+  "suggested_action": "DO NOT ADVANCE",
+  "reason": "chair covers 2.24% of the image in the centre sector (threshold 2.00%)",
+  "min_obstacle_area_ratio": 0.02,
+  "blocking_obstacle": {
+    "label": "chair",
+    "confidence": 0.863,
+    "box_xyxy": [
+      292.5,
+      217.5,
+      353.6,
+      317.4
+    ],
+    "sector": "centre",
+    "area_ratio": 0.0224
+  },
+  "obstacles": [
+    {
+      "label": "tv",
+      "confidence": 0.935,
+      "box_xyxy": [
+        5.8,
+        167.4,
+        154.7,
+        261.7
+      ],
+      "sector": "left",
+      "area_ratio": 0.0515
+    },
+    {
+      "label": "chair",
+      "confidence": 0.863,
+      "box_xyxy": [
+        292.5,
+        217.5,
+        353.6,
+        317.4
+      ],
+      "sector": "centre",
+      "area_ratio": 0.0224
+    },
+    {
+      "label": "person",
+      "confidence": 0.715,
+      "box_xyxy": [
+        426.1,
+        156.8,
+        464.7,
+        298.0
+      ],
+      "sector": "centre",
+      "area_ratio": 0.02
+    },
+    {
+      "label": "potted plant",
+      "confidence": 0.645,
+      "box_xyxy": [
+        225.5,
+        176.4,
+        266.3,
+        213.6
+      ],
+      "sector": "centre",
+      "area_ratio": 0.0056
+    },
+    {
+      "label": "chair",
+      "confidence": 0.621,
+      "box_xyxy": [
+        361.2,
+        216.8,
+        422.4,
+        311.4
+      ],
+      "sector": "centre",
+      "area_ratio": 0.0212
+    },
+    {
+      "label": "tv",
+      "confidence": 0.558,
+      "box_xyxy": [
+        554.0,
+        207.8,
+        639.8,
+        333.5
+      ],
+      "sector": "right",
+      "area_ratio": 0.0396
+    }
+  ],
+  "number_of_obstacles": 6
+}

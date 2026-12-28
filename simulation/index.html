@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Obstacle-aware rotating camera — simulation</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar">
+        <p class="kicker">Neural Networks · Final project</p>
+        <h1>Obstacle-aware<br>rotating camera</h1>
+
+        <section id="decisionCard" class="decision-card" data-state="waiting" aria-live="polite">
+          <span class="card-label">AI decision</span>
+          <div id="decision">Waiting for the model…</div>
+          <p id="reason" class="reason"></p>
+          <ul id="detectionList" class="detection-list"></ul>
+        </section>
+
+        <div class="meta" aria-label="Current configuration">
+          <span><strong id="thresholdLabel">25%</strong> area threshold</span>
+          <span>model <strong id="modelLabel">YOLO11n</strong></span>
+          <span>last pass <strong id="latencyLabel">–</strong></span>
+        </div>
+
+        <div class="controls">
+          <button id="pauseButton" type="button">Pause rotation</button>
+          <span class="speed">auto 18°/s · ← → manual</span>
+        </div>
+
+        <p class="footnote">
+          DO NOT ADVANCE only when an obstacle box covers at least 25% of the
+          frame and its centre falls inside the highlighted CENTRE band (middle
+          half of the width). Simulation only, not a physical distance.
+        </p>
+      </aside>
+
+      <main id="stage-wrap">
+        <div id="stage">
+          <canvas id="scene" aria-label="Rotating first-person view of the scene"></canvas>
+
+          <div class="sectors" aria-hidden="true">
+            <div class="sector sector-left"><span class="sector-tag">left</span></div>
+            <div class="sector sector-centre"><span class="sector-tag">centre</span></div>
+            <div class="sector sector-right"><span class="sector-tag">right</span></div>
+          </div>
+
+          <div class="heading-pill">
+            <span id="headingText">N · 000°</span>
+            <span class="heading-sub">auto · ← →</span>
+          </div>
+
+          <div class="minimap-wrap">
+            <canvas id="minimap" width="260" height="260"></canvas>
+            <span class="minimap-caption">Top view</span>
+          </div>
+
+          <div id="loading" class="loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Loading detector and scene…</span>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

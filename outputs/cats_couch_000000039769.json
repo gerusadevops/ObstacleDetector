@@ -1,0 +1,64 @@
+{
+  "image": "cats_couch_000000039769.jpg",
+  "model": "yolo11n.pt",
+  "confidence_threshold": 0.35,
+  "image_size": {
+    "width": 640,
+    "height": 480
+  },
+  "inference_time_s": 0.419,
+  "suggested_action": "DO NOT ADVANCE",
+  "reason": "couch covers 97.51% of the image in the centre sector (threshold 25.00%)",
+  "min_obstacle_area_ratio": 0.25,
+  "blocking_obstacle": {
+    "label": "couch",
+    "confidence": 0.499,
+    "box_xyxy": [
+      5.8,
+      1.1,
+      636.7,
+      475.9
+    ],
+    "sector": "centre",
+    "area_ratio": 0.9751
+  },
+  "obstacles": [
+    {
+      "label": "cat",
+      "confidence": 0.928,
+      "box_xyxy": [
+        10.1,
+        57.3,
+        317.7,
+        472.2
+      ],
+      "sector": "centre",
+      "area_ratio": 0.4154
+    },
+    {
+      "label": "cat",
+      "confidence": 0.918,
+      "box_xyxy": [
+        338.1,
+        25.2,
+        638.7,
+        372.9
+      ],
+      "sector": "right",
+      "area_ratio": 0.3402
+    },
+    {
+      "label": "couch",
+      "confidence": 0.499,
+      "box_xyxy": [
+        5.8,
+        1.1,
+        636.7,
+        475.9
+      ],
+      "sector": "centre",
+      "area_ratio": 0.9751
+    }
+  ],
+  "number_of_obstacles": 3
+}

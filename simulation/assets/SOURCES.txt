@@ -1,0 +1,25 @@
+3D models used in the Three.js simulation
+
+All four models come from Poly Haven (https://polyhaven.com/), downloaded in
+glTF 1k format (gltf + .bin + textures). Poly Haven assets are released under
+the CC0 1.0 public-domain dedication. Model pages and authors:
+
+Sofa_01 — "Sofa 01" by Kirill Sannikov
+  https://polyhaven.com/a/Sofa_01
+  assets/models/Sofa_01/
+
+dining_chair_02 — "Dining Chair 02" by James Ray Cock
+  https://polyhaven.com/a/dining_chair_02
+  assets/models/dining_chair_02/
+
+potted_plant_02 — "Potted Plant 02" by Rico Cilliers
+  https://polyhaven.com/a/potted_plant_02
+  assets/models/potted_plant_02/
+
+Television_01 — "Television 01" by Gabriel Radić
+  https://polyhaven.com/a/Television_01
+  assets/models/Television_01/
+
+The Three.js r160 runtime and loaders (MIT license) are vendored in vendor/:
+three.module.js, GLTFLoader.js and BufferGeometryUtils.js
+(https://github.com/mrdoob/three.js/tree/r160/examples/jsm).

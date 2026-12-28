@@ -1,0 +1,41 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Python bytecode and tooling caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Ultralytics runtime settings and training runs
+.ultralytics/
+runs/
+*.cache
+
+# Model weights (YOLO11n is downloaded automatically when yolo11n.pt is missing)
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.torchscript
+
+# Editor / OS swap files
+.idea/
+*.swp
+*~
+.vscode/settings.json
+
+# Local env files and notebooks checkpoints
+.env
+.ipynb_checkpoints/
