@@ -50,13 +50,6 @@ python3 -m pip install -r requirements.txt
 python3 detect.py --source samples --output outputs
 ```
 
-On this Mac the dependencies are already available in the workspace Python
-package folder, so this shortcut also works:
-
-```bash
-./run_demo.sh --source samples --output outputs
-```
-
 Other useful commands:
 
 ```bash
@@ -88,7 +81,7 @@ a small local REST API (also supplied) and displays the model's `ADVANCE` /
 
 ```bash
 cd simulation
-./run.sh --port 8000
+python3 server.py --port 8000
 # open http://127.0.0.1:8000/
 ```
 

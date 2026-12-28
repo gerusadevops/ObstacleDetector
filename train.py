@@ -1,12 +1,7 @@
 #!/usr/bin/env python3
-"""Optional fine-tuning entry point for a YOLO-format obstacle dataset.
+"""Optional YOLO11n fine-tuning wrapper for a YOLO-format obstacle dataset.
 
-The MVP in detect.py uses COCO-pretrained YOLO11n directly.  When you have a
-labelled dataset with a YOLO data.yaml file, this script fine-tunes the same
-single detector.  It is intentionally a thin wrapper around Ultralytics.
-
-Example (after preparing data/obstacles/data.yaml):
-    python train.py --data data/obstacles/data.yaml --epochs 20
+Example: python train.py --data data/obstacles/data.yaml --epochs 20
 """
 
 from __future__ import annotations

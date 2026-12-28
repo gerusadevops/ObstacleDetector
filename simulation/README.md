@@ -7,14 +7,13 @@ Open it after starting the local API server:
 
 ```bash
 cd "/Users/gerusa/Documents/Maestria - NUIST/Reportes Primer Semestre/Neural Networks/NNFinalExperiment/simulation"
-./run.sh --port 8000
+python3 server.py --port 8000
 # in a browser: http://127.0.0.1:8000/
 ```
 
-`run.sh` is a local helper for this Mac and reuses the Python packages already
-installed in the workspace. The equivalent standard command is
-`python3 server.py --port 8000` after installing the dependencies from the
-parent project.
+Install the Python dependencies from the parent project first
+(`python3 -m pip install -r ../requirements.txt`), then run
+`python3 server.py --port 8000`.
 
 ## What happens in the browser
 
@@ -147,7 +146,6 @@ in the decision card.
 | `vendor/GLTFLoader.js`, `vendor/BufferGeometryUtils.js` | Three.js r160 glTF loader (MIT). |
 | `assets/models/` | Four Poly Haven glTF models (CC0) with 1k textures. |
 | `assets/SOURCES.txt` | Model pages, authors and licenses. |
-| `run.sh` | Local launcher that sets the same Python environment as the CLI demo. |
 
 ## Limitations / next steps
 

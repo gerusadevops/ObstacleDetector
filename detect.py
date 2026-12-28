@@ -1,16 +1,7 @@
 #!/usr/bin/env python3
 """Minimum viable obstacle detector for an indoor mobile agent.
 
-One YOLO11n object-detection network (pre-trained on COCO) is the only learned
-model.  Its detections are filtered to indoor obstacle classes, assigned to a
-left / centre / right image sector, and converted to a binary advance decision.
-
-The decision is "DO NOT ADVANCE" only when an obstacle candidate is in the
-centre sector and covers at least 25% of the image by default; otherwise
-"ADVANCE".
-
-Usage:
-    python detect.py --source samples --output outputs
+Usage: python detect.py --source samples --output outputs
 """
 
 from __future__ import annotations

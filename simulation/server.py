@@ -1,12 +1,7 @@
 #!/usr/bin/env python3
 """Tiny local web server: static Three.js page + one inference endpoint.
 
-It runs the same YOLO11n model and the same 25%-of-image + centre rule as the
-command-line prototype.  No web framework is required.
-
-Start it with:
-    python3 server.py
-Then open http://127.0.0.1:8000
+Start with "python3 server.py", then open http://127.0.0.1:8000
 """
 
 from __future__ import annotations

@@ -1,18 +1,11 @@
-"""Small, testable helper functions for the obstacle-detection MVP.
-
-The neural network answers "what is where?" in the image.  This module turns
-those detections into a coarse "left / centre / right" report and a binary
-advance decision.  The rule is deliberately simple and is NOT a robot
-controller.
-"""
+"""Sector assignment, filtering and the size+centre advance decision rule."""
 
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from typing import Iterable
 
-# COCO classes that are plausible obstacles for a small indoor mobile agent.
-# This list is a design choice; edit it freely.
+# COCO classes treated as plausible indoor obstacles (edit freely).
 OBSTACLE_CLASSES = frozenset(
     {
         "person",
@@ -47,19 +40,14 @@ class Obstacle:
     area_ratio: float
 
 
-# Horizontal sector limits as fractions of the image width.  The centre sector
-# is the middle half (25 %..75 %) so boxes slightly off-centre still count;
-# the side sectors are the outer quarters.  Keep the UI overlay in
-# simulation/style.css in sync if you change these values.
+# Centre sector limits as fractions of the image width (25 %..75 %, i.e. the
+# middle half); keep the overlay in simulation/style.css in sync.
 CENTRE_START_RATIO = 0.25
 CENTRE_END_RATIO = 0.75
 
 
 def sector_for_box(box_xyxy: Iterable[float], image_width: int) -> str:
-    """Return left, centre or right according to the box-centre x coordinate.
-
-    The centre sector covers the middle half of the image width.
-    """
+    """Return left, centre or right from the box-centre x coordinate."""
 
     x1, _, x2, _ = box_xyxy
     centre_x = (float(x1) + float(x2)) / 2.0
@@ -73,12 +61,7 @@ def sector_for_box(box_xyxy: Iterable[float], image_width: int) -> str:
 def decide_action(
     obstacles: list[dict], min_area_ratio: float = 0.25
 ) -> tuple[str, str, dict | None]:
-    """Return a binary advance decision from the central obstacles' screen area.
-
-    The agent does not advance only when a detection in the centre sector
-    covers at least ``min_area_ratio`` of the whole image.  Objects outside
-    the centre sector are ignored by this deliberately small rule.
-    """
+    """Return (action, reason, blocking) for the centre-sector boxes over min_area_ratio."""
 
     central = [
         o
@@ -107,19 +90,9 @@ def analyze_detections(
     confidence_threshold: float = 0.35,
     min_area_ratio: float = 0.25,
 ) -> dict:
-    """Filter a list of raw detections and produce the small obstacle report.
+    """Filter raw detections, assign sectors and build the obstacle report.
 
-    Parameters
-    ----------
-    detections:
-        Dicts with ``label``, ``confidence`` and ``box_xyxy`` keys.
-    image_size:
-        ``(width, height)`` in pixels.
-    confidence_threshold:
-        Detections below this value are ignored.
-    min_area_ratio:
-        A centre-sector object blocks the agent only if its bounding box covers
-        at least this fraction of the image (0.25 = 25% by default).
+    Detections need label, confidence and box_xyxy; image_size is (width, height).
     """
 
     width, height = image_size
